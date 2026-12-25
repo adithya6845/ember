@@ -52,6 +52,14 @@ def test_store_add_and_checkin(tmp_path):
         assert store.dates("Read") == {date(2025, 1, 1)}
 
 
+def test_environment_database_override(tmp_path, monkeypatch):
+    target = tmp_path / "configured.db"
+    monkeypatch.setenv("EMBER_DB", str(target))
+    with Store() as store:
+        store.add_habit("Configured", per_day=1)
+    assert target.exists()
+
+
 def test_store_undo(tmp_path):
     with Store(tmp_path / "a.db") as store:
         store.add_habit("Walk", per_week=3)
