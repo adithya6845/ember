@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ember"
+version = "0.1.0"
+description = "A terminal habit tracker for keeping your flame alive"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{name = "Ember contributors"}]
+license = {text = "MIT"}
+
+[project.scripts]
+ember = "ember.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
